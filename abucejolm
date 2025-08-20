@@ -1,0 +1,35 @@
+// Scilab script to model and plot the volume and flow rate
+
+// Define the volume function
+function V = volume(t)
+    V = 0.1 * t.^2; // Volume in liters
+endfunction
+
+// Define the flow rate function (derivative)
+function Q = flow_rate(t)
+    Q = 0.2 * t; // Flow rate in liters/second
+endfunction
+
+// Time vector (0 to 10 seconds)
+t = 0:0.1:10;
+
+// Calculate volume and flow rate
+V_vals = volume(t);
+Q_vals = flow_rate(t);
+
+// Plot Volume vs. Time
+scf(0);
+plot(t, V_vals);
+xlabel('Time (s)');
+ylabel('Volume (L)');
+title('Volume of Water in Tank vs. Time');
+
+// Plot Flow Rate vs. Time
+scf(1);
+plot(t, Q_vals, 'r');
+xlabel('Time (s)');
+ylabel('Flow Rate (L/s)');
+title('Instantaneous Flow Rate vs. Time');
+
+// Display the flow rate at t = 5 seconds
+disp("At t = 5 seconds, the flow rate Q = " + string(flow_rate(5)) + " L/s");
